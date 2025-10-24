@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load humanize %}
+<!-- block title-->
+{% block title %} {{school.title}}{% endblock title %}
+{% block content %} {% load static %} 
+
+    <section id="showcase-inner" class="py-5 text-white">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-md-12">
+            <h1 class="display-4">{{school.title}}</h1>
+            <p class="lead"><i class="fas fa-map-marker"></i> {{school.district}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section id="bc" class="mt-3">
+      <div class="container">
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href={% url 'pages:index' %}>Home</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href={% url 'schools:schools' %}>Schools</a>
+            </li>
+            <li class="breadcrumb-item active">{{school.title}}</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- School -->
+    <section id="school" class="py-4">
+      {% comment %} {% include 'partials/_alert.html' %} {% endcomment %}
+      <div class="container">
+        {% comment %}  {% endcomment %}
+        <a href={% url 'schools:schools' %} class="btn btn-light mb-4">Back To Schools</a>
+        <div class="row">
+          <div class="col-md-9">
+            <!-- Home Main Image -->
+            <img 
+              src={{school.photo_main.url}}
+              alt=""
+              class="img-main img-fluid mb-3"
+            />
+            <!-- Thumbnails -->
+            <div class="row mb-5 thumbs">
+            {% if school.photo_1 %}
+                <div class="col-md-2">
+                <a
+                  href={{school.photo_1.url}}
+                  data-lightbox="home-images"
+                >
+                  <img
+                    src={{school.photo_1.url}}
+                    alt=""
+                    class="img-fluid"
+                  />
+                </a>
+              </div>
+            {% endif %}
+            {% if school.photo_2 %}
+              <div class="col-md-2">
+                <a
+                  href={{school.photo_2.url}}
+                  data-lightbox="home-images"
+                >
+                  <img
+                    src={{school.photo_2.url}}
+                    alt=""
+                    class="img-fluid"
+                  />
+                </a>
+              </div>
+            {% endif %}
+            {% if school.photo_3 %}
+              <div class="col-md-2">
+                <a
+                  href={{school.photo_3.url}}
+                  data-lightbox="home-images"
+                >
+                  <img
+                    src={{school.photo_3.url}}
+                    alt=""
+                    class="img-fluid"
+                  />
+                </a>
+              </div>
+            {% endif %}
+            {% if school.photo_4 %}
+              <div class="col-md-2">
+                <a
+                  href={{school.photo_4.url}}
+                  data-lightbox="home-images"
+                >
+                  <img
+                    src={{school.photo_4.url}}
+                    alt=""
+                    class="img-fluid"
+                  />
+                </a>
+              </div>
+            {% endif %}
+            {% if school.photo_5 %}
+              <div class="col-md-2">
+                <a
+                  href={{school.photo_5.url}}
+                  data-lightbox="home-images"
+                >
+                  <img
+                    src={{school.photo_5.url}}
+                    alt=""
+                    class="img-fluid"
+                  />
+                </a>
+              </div>
+            {% endif %}
+            {% if school.photo_6 %}
+              <div class="col-md-2">
+                <a
+                  href={{school.photo_6.url}}
+                  data-lightbox="home-images"
+                >
+                  <img
+                    src={{school.photo_6.url}}
+                    alt=""
+                    class="img-fluid"
+                  />
+                </a>
+              </div>
+            {% endif %}
+            </div>
+            <!-- Fields -->
+            <div class="row mb-5 fields">
+              <div class="col-md-6">
+                <ul class="list-group list-group-flush">
+                <div class="row py-2 text-secondary">
+                  <div class="col-6">
+                  <i class="fas fa-th-large"></i> Services {{school.service}}</div>
+                  <div class="col-6">
+                  <i class="fas fa-dumbbell"></i> Screen {{school.screen}}</div>
+                  </div>
+                <div class="row py-2 text-secondary">
+                  <div class="col-6">
+                  <i class="fas fa-bed"></i> Rooms {{school.rooms}}</div>
+                  <div class="col-6">
+                  <i class="fas fa-bath"></i> Professional {{school.professional}}</div>
+                </div>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-group list-group-flush">
+                </ul>
+              </div>
+            </div>
+
+            <!-- Professional -->
+            <div class="row mb-5">
+              <h4 class="mr-3 text-secondary"> Professionals:</h4>
+              {% if school.professionals.all %} <!-- Check if-->
+              <ul>
+                {% for professional in school.professionals.all %}
+                <!--Access fields form the Subject model(e.g. name)-->
+                <li class="mr-3"><h4> {{professional.name}}</h4></li>
+                {% endfor %}
+              </ul>
+              {% else %}
+              <h4> No Professional</h4>
+              {% endif%}
+            </div>
+                        <!-- Services -->
+            <div class="row mb-5">
+              <h4 class="mr-3 text-secondary"> Services:</h4>
+              {% if school.services.all %} <!-- Check if-->
+              <ul>
+                {% for service in school.services.all %}
+                <!--Access fields form the Subject model(e.g. name)-->
+                <li class="mr-3"><h4> {{service.name}}</h4></li>
+                {% endfor %}
+              </ul>
+              {% else %}
+              <h4> No Services</h4>
+              {% endif%}
+            </div>
+              <div class="col-md-12">{{school.district.description}}</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card mb-3">
+              <img
+                class="card-img-top"
+                {% comment %}  {% endcomment %}
+                src={{school.tutor.photo.url}}
+                alt="Tutor of the month"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Medical Practitioner</h5>
+                <h6 class="text-secondary">{{school.tutor}}</h6>
+              </div>
+            </div>
+            <button
+              class="btn-primary btn-block btn-lg"
+              data-toggle="modal"
+              data-target="#inquiryModal"
+            >
+              Make An Inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry Modal -->
+    <div class="modal fade" id="inquiryModal" role="dialog">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="inquiryModalLabel">Make An Inquiry</h5>
+            <button type="button" class="close" data-dismiss="modal">
+              <span>&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form action="{% url 'contacts:contact' %}"method="POST">
+              {% csrf_token %}
+              <input type="hidden" name="school_id" value="{{school.id}}"/>
+              <input type="hidden" name="tutor_email" value"{{school.tutor.email}}"/>
+              {% if user.is_authenticated %}
+              <input type="hidden" name="user_id" value="{{user.id}}"/>
+              {% else %}
+              <input type="hidden" name="user_id" value="0" />
+              {% endif %}
+              <div class="form-group">
+                <label for="clinic" class="col-form-label"
+                  >Clinic:</label
+                >
+                <input
+                  type="text"
+                  name="school"
+                  class="form-control"
+                  value="{{school.title}}"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label for="name" class="col-form-label">Name:</label>
+                <input type="text" name="name" class="form-control" 
+                {% if user.is_authenticated %} value="{{user.first_name}}""{{user.last_name}}" readonly {% endif %} />
+              </div>
+              <div class="form-group">
+                <label for="email" class="col-form-label">Email:</label>
+                <input type="email" name="email" class="form-control" 
+                {% if user.is_authenticated %} value="{{user.email}}" readonly {% endif %} />
+              </div>
+              <div class="form-group">
+                <label for="phone" class="col-form-label">Phone:</label>
+                <input type="text" name="phone" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="message" class="col-form-label">Message:</label>
+                <textarea name="message" class="form-control"></textarea>
+              </div>
+              <hr />
+              <input
+                type="submit"
+                value="Send"
+                class="btn btn-block btn-secondary"
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+{% endblock %}
