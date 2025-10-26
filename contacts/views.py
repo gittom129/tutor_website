@@ -20,19 +20,18 @@ def contact(request):
             if has_contacted:
                 messages.error(request, "You have already made an inquiry for this school")
                 return redirect('schools:school', school_id=school_id)
-        contact = Contact(school=school,school_id=school_id, name=name, email=email, phone=phone, message=message, user_id=user_id)
-        contact.save()
-        #send email
-        send_mail(
-            'Clinic Inquiry',
-            'There has been an inquiry for ' + school + '. Sign into the admin panel for more info',
-            'tsotkt@gmail.com',
-            [tutor_email],
-            fail_silently =False
-        )
-        messages.success(request, "Your request has been submitted, a representative will get back to you soon")
-
-        return redirect('schools:school', school_id=school_id)
+            contact = Contact(school=school,school_id=school_id, name=name, email=email, phone=phone, message=message, user_id=user_id)
+            contact.save()
+            #send email
+            send_mail(
+                'Clinic Inquiry',
+                'There has been an inquiry for ' + school + '. Sign into the admin panel for more info',
+                'andylau123@gmail.com',
+                [tutor_email],
+                fail_silently =False
+                )
+            messages.success(request, "Your request has been submitted, a representative will get back to you soon")
+            return redirect('schools:school', school_id=school_id)
         
     
 def delete_contact(request, contact_id):

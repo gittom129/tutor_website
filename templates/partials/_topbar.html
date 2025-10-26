@@ -9,52 +9,53 @@
 			<div class="top_bar_container">
 				<div class="container">
 					<div class="row">
-						<div class="col">
-							<div class="top_bar_content d-flex flex-row align-items-center justify-content-start">
-								<ul class="top_bar_contact_list">
-									<li><div class="question">Have any questions?</div></li>
-									<li>
-										<i class="fa fa-phone" aria-hidden="true"></i>
-										<div>001-1234-88888</div>
-									</li>
+					<div class="col">
+						<div class="top_bar_content d-flex flex-row align-items-center justify-content-start">
+							<ul class="top_bar_contact_list">
+							<li><div class="question">Have any questions?</div></li>
+								<li>
+									<i class="fa fa-phone" aria-hidden="true"></i>
+							<div>001-1234-88888</div>
+								</li>
 									<li>
 										<i class="fa fa-envelope-o" aria-hidden="true"></i>
-										<div>info.creative@gmail.com</div>
+							<div>info.creative@gmail.com</div>
 									</li>
-								</ul>
+							</ul>
 								<div class="ml-auto">
-								<ul class="main_nav">
-
-									<li {% if request.path == '/login/' %}class="active"{% endif %}
-									><a href="{% url 'accounts:login' %}">Login</a></li>
-									<li {% if request.path == '/register/' %}class="active"{% endif %}
-									><a href="{% url 'accounts:register' %}">Register</a></li>
-								</ul>
-								<!--logout-->
-            					<li class='nav-item mr-3'>
-              						<a href="javascript:{document.getElementById('logout').submit()}" class="nav-link"></a><i class="fas fa-sign-out-alt"></i>Logout</a>
-              						<form action="{% url 'accounts:logout' %}"method="POST" id="logout">
-                					{% csrf_token %}
-                					<input type="hidden" />
-              						</form>
+								<ul class="navbar-nav ml-auto">
+            					{% if user.is_authenticated %}
+            					<li {% if 'dashboard' in request.path %} class="nav-item mr-3 active"{%else%}class="nav-item mr-3"{%endif%}>
+              					<a class="nav-link" href="{% url 'accounts:dashboard' %}">Welcome{{user.username}} (Dashboard)</a>
             					</li>
-
-
-								{% comment %} <div class="btn-group" role="group" aria-label="Login and Register">
-    							<a href="{% url 'accounts:accounts' %}" class="btn text-white bg-primary btn-outline-primary">Login</a>
-    							<a href="{% url 'accounts:register' %}" class="btn text-white bg-success btn-outline-success">Register</a> {% endcomment %}
-
-
-
-  								</div>
-								</div>
-							</div>
-						</div>
-					</div>
+            					<!--logout-->
+            					<li class='nav-item mr-3'>
+              					<a href="javascript:{document.getElementById('logout').submit()}" class="nav-link"><i class="fas fa-sign-out-alt"></i>Logout</a>
+              					<form action="{% url 'accounts:logout' %}" method="POST" id="logout">
+                				{% csrf_token %}
+                				<input type="hidden" />
+              					</form>
+            					</li>
+            					{% else %}
+            					<li {% if 'register' in request.path %}class="nav-item mr-3 active"{%else%}class="nav-item mr-3"{%endif%}>
+              					<a class="nav-link" href="{% url 'accounts:register' %}">
+                				<i class="fas fa-user-plus"></i> Register</a>
+            					</li>
+            					<!--   <li class="nav-item mr-3"> -->
+            					<li {% if 'login' in request.path %} class="nav-item mr-3 active"{%else%}class="nav-item mr-3"{%endif%}>
+              					<a class="nav-link" href="{% url 'accounts:login' %}">
+                				<i class="fas fa-sign-in-alt"></i>Login</a>
+            					</li>
+            					{% endif %}
+          						</ul>
+  						</div>
 				</div>
-			</div>				
+			</div>
 		</div>
-
+</div>
+</div>
+</div>
+</div>
 		<!-- Header Content -->
 		<div class="header_container">
 			<div class="container">
